@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>みんなのクリスマスツリー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro" hidden>
+    <p class="greeting" lang="en" aria-label="Merry Christmas">
+      <span class="word" aria-hidden="true">Merry</span>
+      <span class="word" aria-hidden="true">Christmas</span>
+    </p>
+    <p class="invite">みんなでクリスマスツリーを<br>完成させよう！</p>
+    <p class="skip">タップでスキップ</p>
+  </div>
+
+  <canvas id="scene" role="img" aria-label="みんなの飾りが付いたクリスマスツリー"></canvas>
+
+  <header>
+    <h1>みんなのクリスマスツリー</h1>
+    <p id="count" aria-live="polite"></p>
+  </header>
+
+  <div id="rotate">
+    <button id="left" aria-label="ツリーを左に回す">◀</button>
+    <button id="right" aria-label="ツリーを右に回す">▶</button>
+  </div>
+
+  <section id="panel">
+    <p id="message" aria-live="polite">ツリーを準備しています…</p>
+    <p id="hint" hidden>ツリーは360度回転できます。<br>横にドラッグするか、◀▶で回せます。</p>
+
+    <div id="start" hidden>
+      <button id="open" class="primary">飾りを作る</button>
+    </div>
+
+    <div class="actions">
+      <button id="find" hidden>自分の飾りを見る</button>
+    </div>
+
+    <div id="editor" hidden>
+      <canvas id="preview" width="240" height="240"></canvas>
+      <fieldset><legend>かたち</legend><div id="types" class="row"></div></fieldset>
+      <fieldset><legend>いろ</legend><div id="colors" class="row"></div></fieldset>
+      <fieldset><legend>もようの色</legend><div id="accents" class="row"></div></fieldset>
+      <fieldset><legend>もよう</legend><div id="patterns" class="row"></div></fieldset>
+      <div class="actions">
+        <button id="back">場所を変える</button>
+        <button id="hang" class="primary">ここに飾る</button>
+      </div>
+    </div>
+
+    <div id="placing" hidden>
+      <div class="actions">
+        <button id="cancel">やめる</button>
+        <button id="random">おまかせ</button>
+        <button id="next" class="primary" disabled>この場所にする</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="intro.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
