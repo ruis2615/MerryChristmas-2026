@@ -2,7 +2,8 @@
   "name": "christmas-tree",
   "main": "src/index.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./public" },
+  // トップページは Worker を通して OG のURLを書き換える
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
   "durable_objects": {
     "bindings": [{ "name": "TREE", "class_name": "Tree" }]
   },

@@ -83,6 +83,18 @@ async function hash(text) {
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// SNS は OG の画像とURLに絶対URLを求めるので、アクセスされたドメインを付ける
+async function page(request, env, url) {
+  const response = await env.ASSETS.fetch(request);
+  return new HTMLRewriter()
+    .on('meta[property="og:url"], meta[property="og:image"]', {
+      element(meta) {
+        meta.setAttribute('content', new URL(meta.getAttribute('content'), url.origin).href);
+      },
+    })
+    .transform(response);
+}
+
 function json(body, status = 200, headers = {}) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 }
@@ -90,6 +102,7 @@ function json(body, status = 200, headers = {}) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/' || url.pathname === '/index.html') return page(request, env, url);
     const tree = env.TREE.get(env.TREE.idFromName('main'));
 
     if (url.pathname === '/api/live') {
